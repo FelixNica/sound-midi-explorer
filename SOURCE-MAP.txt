@@ -1,0 +1,22 @@
+SOURCE MAP — no build step; all executable app source is included
+
+server.cjs          HTTP server, audio scanner, persistence, local MCP bridge.
+midi-library.cjs    MIDI parser, recursive indexing, generated single note.
+studio.html         Interface markup and controls.
+studio.css          Responsive layout and visual styling.
+studio.js           Selection/history, waveform/piano roll, browser MCP handlers.
+engine.js           Web Audio scheduling, pitch detection and sample voices.
+studio-mcp.cjs      Actual dependency-free stdio MCP adapter source.
+Launch.ps1/.cmd     Windows launcher, Chrome preferred.
+config.json         External library paths and port.
+package.json        Optional npm start/test shortcuts; no dependencies.
+smoke-test.cjs      Isolated server, generated MIDI and MCP protocol checks.
+mcp-config.example.json  Client configuration template.
+README.txt          Startup, portability, storage, runtime limits.
+MCP-SETUP.txt       MCP setup, architecture and live testing recipe.
+Studio-Guide.txt    Playback, tuning and saved-combination workflow.
+
+Node.js is a prerequisite, not included. No third-party package folder,
+sample recordings, MIDI library files or personal selections are bundled.
+
+loop-test.cjs      Musical loop boundaries and repeated scheduling regression test.

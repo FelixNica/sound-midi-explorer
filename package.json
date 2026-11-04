@@ -1,0 +1,10 @@
+{
+  "name": "sound-pattern-studio-portable",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local sample + MIDI combination browser, with MCP control",
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node smoke-test.cjs && node loop-test.cjs"
+  }
+}

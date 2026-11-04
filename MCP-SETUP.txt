@@ -1,0 +1,78 @@
+MCP SETUP — SOURCE, CONNECTION AND TESTING
+
+1. Start the studio and open its tab in Chrome (see README.txt).
+2. Register a stdio MCP server in your AI application's MCP settings:
+   Name: sound-pattern-studio
+   Command: node (or the absolute path to your Node executable)
+   Argument: absolute path to this folder's studio-mcp.cjs
+   Environment: STUDIO_URL=http://127.0.0.1:42741
+   mcp-config.example.json provides a template. Replace its placeholder path.
+   Client settings formats vary; the example uses an mcpServers object.
+   Windows JSON paths can use forward slashes or doubled backslashes.
+3. Reconnect/reload the MCP server in the client.
+4. Call studio_clients. The open studio tab should appear with ready=true.
+   Pass its id as clientId in subsequent calls when multiple tabs are open.
+
+The adapter speaks MCP JSON-RPC over stdio, protocol 2025-11-25, and requires
+a client supporting stdio MCP plus a Node runtime with fetch. It is not
+automatically installed by extracting this ZIP. No browser extension is
+needed for this app's named MCP tools.
+
+TOOLS
+studio_clients: connected tabs and their diagnostics.
+studio_status: current selections, tuning, transport, save status, RMS/peak.
+studio_search: find sound/MIDI IDs. Example:
+  {"kind":"midi","query":"Single-note","limit":10}
+studio_select: sampleId, midiId, part and optional play.
+studio_configure: BPM, looping, pitch, gate, root, transpose, volume,
+  preview seconds and autoBrowse (off / samples / patterns).
+studio_transport: play, pause, resume, stop, replay, autoplay_pair,
+  next_sound and next_midi.
+studio_probe: observe output and automatic advances for up to 10 seconds.
+studio_favorite: keep sounds, MIDI or pairs.
+studio_combinations: list, save, open, play or remove saved combinations.
+tools/list supplies the current schemas after a browser tab connects.
+
+LIVE TEST RECIPE
+- Call studio_clients and studio_status; check ready and selected library.
+- Search for a sound and MIDI; select both with play=false.
+- Configure bpm=128, autoBrowse=off, loop=true, then transport play.
+- Probe: inspect scheduled notes and output RMS/peak for an audible sample.
+  Silent recordings can legitimately produce zero output.
+- Pause/resume: position should hold, then continue.
+- Change sound during playback: MIDI stays selected. Change MIDI: sound stays.
+- Test autoBrowse=samples and patterns separately; inspect changing IDs.
+- Stop, select Built-in/Single-note-C3.mid, disable loop, then play. Expect one
+  trigger that finishes naturally. Transpose and pitch settings still apply.
+- Save a combination, list it and reopen it; check tempo and tuning restore.
+  Save/remove tests affect the real selection-state.json. Back it up first.
+- Finish with transport stop and autoBrowse=off.
+
+AUDIO ACTIVATION
+Chrome may require one actual Play click to enable AudioContext. The app MCP
+bridge cannot bypass browser audio activation rules. Once enabled, its named
+tools can control playback and inspect output. A separate browser automation
+MCP capable of trusted clicks is optional and is not bundled or configured.
+Native WebMCP registration is attempted if supported; the stdio bridge does
+not depend on native WebMCP or any Chrome extension.
+
+ARCHITECTURE / ACTUAL CODE
+studio-mcp.cjs maps stdio MCP calls to loopback HTTP requests.
+studio.js registers named handlers and polls /api/automation/poll every 500 ms.
+server.cjs queues requests, routes them to a live tab and returns results.
+These tools control the studio, not arbitrary browser/desktop actions or
+arbitrary JavaScript. No remote account or extension token is required.
+The local bridge has no separate login; local programs can access it.
+Keep it on loopback and do not publish or forward the port.
+
+TROUBLESHOOTING
+No clients: start the studio, open its tab and refresh.
+Wrong app: STUDIO_URL must match the configured port.
+Timeout: keep the intended Chrome tab open/active, retry studio_clients.
+Audio blocked: use Play once in Chrome, then retry.
+Updated code/missing tools: restart if necessary and refresh the tab.
+
+AUTOMATED CHECKS
+node smoke-test.cjs checks isolated HTTP startup, empty-library behavior,
+generated MIDI parsing, app files, and stdio MCP initialization/tool listing.
+It does not claim browser/audio validation; use the live recipe above for that.

@@ -1,0 +1,11 @@
+node_modules/
+*.log
+*.tmp
+selection-state*.json
+.env
+.env.*
+samples/*
+!samples/README.txt
+midi/*
+!midi/README.txt
+*.zip

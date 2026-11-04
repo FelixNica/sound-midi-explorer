@@ -1,0 +1,30 @@
+SOUND + MIDI COMBINATION STUDIO
+
+Open Launch.cmd or http://127.0.0.1:42741/ in Chrome. Refresh after updating files.
+
+The app always plays the selected sample through the selected MIDI part. There is no playback-mode picker and no audio export.
+
+SAVE A FIND
+Press Save combination in the main player, or Space. The button confirms when this exact combination is already saved. Sound and MIDI favorites remain separate buttons in their browser panes.
+
+REOPEN A FIND
+Scroll to Saved combination history at the bottom, or use the Saved combinations link beside Save. Search by sound or pattern name, and order newest/oldest first.
+Open restores the files and settings without starting audio.
+Open & play restores the same combination and starts live playback.
+Saved settings include BPM, selected MIDI part, sample root, transpose, pitch mapping and note length. Auto-browse is disabled when reopening a saved find.
+
+STORAGE
+selection-state.json beside the app contains combinations, favorites and settings. Back up combinations downloads a JSON copy. Original audio and MIDI files remain unchanged.
+
+BROWSING
+Filters are above the waveform and piano-roll previews; browsing lists are below. Try different sounds keeps MIDI fixed. Try different patterns keeps the sound fixed. Default BPM is 128; change it in the main player. Left/Right browse sounds; Up/Down browse MIDI; Enter plays/pauses; R replays. Keyboard shortcuts are suspended while editing a field.
+
+Waveforms load without starting audio. Sample previews over 24 MB do not receive a waveform. Pitch detection can be overridden in Sound tuning & note length. Disable pitch mapping for percussion. One sample triggers per MIDI note; this is sample playback, not time stretching of complete musical loops.
+
+MCP controls are described in MCP-SETUP.txt. studio_combinations supports list, save, open, play and remove for testing saved finds after the page has been refreshed.
+
+Single note: choose Select single note · C3 in the MIDI section, then use Play / Replay at the top. With Loop off it triggers once; Loop on repeats it. The full sample plays (up to the 30-second voice limit). Pitch and Transpose still apply. Selecting a sound or MIDI while stopped only selects it; while playing it switches the live combination. Single-note combinations save in the same history.
+
+Loop timing: tiny MIDI note-release overruns (up to 1/32 beat) are aligned to the bar boundary if no note begins in the following bar. Release tails still play across the boundary.
+
+Pattern speed: Song BPM stays fixed while fractional speed scales MIDI timing. For the sound of 60 BPM in a 120 BPM song, choose 120 Song BPM and ½× Pattern speed. Options: ¼×, ⅓×, ½×, ⅔×, ¾×, 1×, 1½×, 2×, 3×, 4×. Note positions, note lengths, the piano-roll grid and the loop duration scale together; audio playback pitch is unchanged. Saved combinations remember the speed. Older saves default to 1×. MCP studio_configure accepts patternRate using the numeric ratio.

@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "sound-pattern-studio": {
+      "command": "node",
+      "args": [
+        "REPLACE_WITH_ABSOLUTE_PATH/studio-mcp.cjs"
+      ],
+      "env": {
+        "STUDIO_URL": "http://127.0.0.1:42741"
+      }
+    }
+  }
+}

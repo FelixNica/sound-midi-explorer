@@ -1,0 +1,5 @@
+{
+  "sampleRoot": "./samples",
+  "midiRoot": "./midi",
+  "port": 42741
+}
